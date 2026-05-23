@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>don't click</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0e0e0e;
+      color: #f0f0f0;
+      font-family: 'Inter', sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #before {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .label {
+      font-size: 13px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #555;
+    }
+
+    .btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: #0e0e0e;
+      background: #f0f0f0;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 44px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn:hover  { background: #ffffff; }
+    .btn:active { transform: scale(0.97); }
+
+    #after {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000;
+      animation: fadeIn 0.5s ease;
+    }
+
+    #after video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="before">
+    <p class="label">wait</p>
+    <button class="btn" onclick="go()">don't click</button>
+  </div>
+
+  <div id="after">
+    <video id="vid" src="video.mp4" playsinline loop disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video>
+  </div>
+
+  <script>
+    function go() {
+      document.getElementById('before').style.display = 'none';
+      document.getElementById('after').style.display = 'block';
+      var v = document.getElementById('vid');
+      v.play();
+    }
+  </script>
+
+</body>
+</html>
