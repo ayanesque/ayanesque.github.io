@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>psst</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #000;
+      font-family: 'Inter', sans-serif;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #before {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.6s ease;
+    }
+    .btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #1a0a00;
+      background: #f97316;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 44px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn:hover {
+      background: #fb923c;
+      transform: scale(1.07);
+    }
+    .btn:active { transform: scale(0.97); }
+    #after {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000;
+      animation: fadeIn 0.5s ease;
+    }
+    #after video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div id="before">
+    <button class="btn" onclick="go()">psst</button>
+  </div>
+  <div id="after">
+    <video id="vid" src="video.mp4" playsinline loop disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video>
+  </div>
+  <script>
+    function go() {
+      document.getElementById('before').style.display = 'none';
+      document.getElementById('after').style.display = 'block';
+      var v = document.getElementById('vid');
+      v.play();
+    }
+  </script>
+</body>
+</html>
